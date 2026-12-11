@@ -3,7 +3,6 @@ import { Link } from "react-router-dom"
 import { ArrowRight, ArrowUpRight, Bot, LayoutTemplate, MousePointerClick, RefreshCw, ShieldCheck, ShoppingBag } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-import { BrowserFrame, type Concept } from "@/components/site/concepts"
 import { process, services } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Wrap } from "@/components/site/parts"
@@ -101,24 +100,6 @@ export function ServiceDeal() {
 }
 
 
-export function ConceptCard({ c, className, size = "md" }: { c: Concept; className?: string; size?: "md" | "lg" }) {
-  return (
-    <article className={cn("group", className)}>
-      <div className="overflow-hidden rounded-2xl transition-transform duration-500 group-hover:-translate-y-0.5">
-        <BrowserFrame url={c.url}>
-          <div className={cn("aspect-[16/10] overflow-hidden", size === "lg" ? "text-[clamp(9px,1.5vw,17px)]" : "text-[clamp(8px,1vw,12px)]")}>
-            <div className="h-full transition-transform duration-700 group-hover:scale-[1.02]">{c.render()}</div>
-          </div>
-        </BrowserFrame>
-      </div>
-      <div className="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="text-xl font-extrabold text-ink">{c.name}</h3>
-        <span className="text-sm font-semibold text-umber">{c.trade}, concept</span>
-      </div>
-      <p className="mt-2 max-w-[52ch] text-[15px] font-medium text-umber">{c.brief}</p>
-    </article>
-  )
-}
 
 /**
  * How a project runs, as three chapters on a dark band. The big gold step number on the left changes
