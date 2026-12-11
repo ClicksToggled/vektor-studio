@@ -95,7 +95,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
         <span className="text-xl font-bold text-umber">{site.currency}</span>
         <span className="text-5xl font-extrabold tracking-[-0.04em]">{plan.price}</span>
       </p>
-      <p className="mt-1 text-sm font-semibold text-umber">One-off price, ready in {plan.timeline}</p>
+      <p className="mt-1 text-sm font-semibold text-umber">Paid once, ready in {plan.timeline}</p>
       <ul className="mt-7 space-y-3 border-t border-ink/[0.09] pt-6 text-[15px] font-medium text-umber">
         {plan.includes.map((i) => (
           <li key={i} className="flex gap-3">
@@ -198,9 +198,16 @@ export function Footer() {
           <p className="mt-1 text-[15px] font-medium text-umber">Replies within {site.replyTime}.</p>
         </div>
       </Wrap>
-      <Wrap className="flex flex-col justify-between gap-2 border-t border-ink/[0.09] py-6 text-sm text-umber sm:flex-row">
+      <Wrap className="flex flex-col justify-between gap-2 border-t border-ink/[0.09] py-4 text-sm text-umber sm:flex-row sm:items-center">
         <span>© {new Date().getFullYear()} Vektor Studio</span>
-        <span>Designed and built in house</span>
+        <nav aria-label="Legal" className="flex gap-6">
+          <Link to="/privacy" className="inline-flex min-h-11 items-center underline-offset-4 transition-colors hover:text-ink hover:underline">
+            Privacy policy
+          </Link>
+          <Link to="/terms" className="inline-flex min-h-11 items-center underline-offset-4 transition-colors hover:text-ink hover:underline">
+            Terms of use
+          </Link>
+        </nav>
       </Wrap>
     </footer>
   )

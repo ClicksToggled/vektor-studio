@@ -6,7 +6,7 @@ import { brandList } from "@/components/ui/hero-01"
 const principles = [
   { title: "Plain words", text: "Your visitors should know what you do and how to reach you within five seconds. We cut everything that gets in the way." },
   { title: "Fast by default", text: "Small pages, sharp images, no bloated themes. Fast sites rank better and lose fewer visitors on slow phones." },
-  { title: "Yours to keep", text: "You own the domain, the code and the content. No lock-in, and a handover so you can edit things yourself." },
+  { title: "Yours to keep", text: "You own the domain, the code and the content. Nothing locks you in, and a handover so you can edit things yourself." },
   { title: "One point of contact", text: "You talk to the person designing and building your site, not an account manager passing notes along." },
 ]
 

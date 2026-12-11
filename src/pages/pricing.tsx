@@ -7,7 +7,7 @@ export default function Pricing() {
     <>
       <PageHero
         title="Clear prices for every size of business."
-        text="Three fixed-price plans and an optional care plan. After a short call you get an exact quote in writing, and nothing is paid until you approve it."
+        text="Three plans with fixed prices and an optional care plan. After a short call you get an exact quote in writing, and nothing is paid until you approve it."
       />
       <Section className="pt-12 md:pt-16">
         <div className="grid gap-3 lg:grid-cols-3">

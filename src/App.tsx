@@ -10,6 +10,7 @@ import Pricing from "@/pages/pricing"
 import About from "@/pages/about"
 import Contact from "@/pages/contact"
 import NotFound from "@/pages/not-found"
+import { Privacy, Terms } from "@/pages/legal"
 
 export default function App() {
   return (
@@ -22,6 +23,8 @@ export default function App() {
           <Route path="pricing" element={<Pricing />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
+          <Route path="privacy" element={<Privacy />} />
+          <Route path="terms" element={<Terms />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

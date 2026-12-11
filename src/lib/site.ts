@@ -37,7 +37,7 @@ export const plans: Plan[] = [
     name: "Launch",
     price: "5,000",
     timeline: "1 to 2 weeks",
-    forWho: "A sharp one-page site or landing page for a new business, product or event.",
+    forWho: "A sharp single page site or landing page for a new business, product or event.",
     includes: [
       "One long page, up to 6 sections",
       "Copy polish and layout from your notes",
@@ -132,7 +132,7 @@ export const services: Service[] = [
     title: "AI assistants",
     line: "Add a chat assistant that answers common questions and books calls while you sleep.",
     points: ["Trained on your own pages and FAQs", "Hands over to you by email", "Works on any plan", "Monthly review of questions asked"],
-    from: "Add-on to any plan",
+    from: "Add it to any plan",
   },
   {
     id: "care",
@@ -150,10 +150,13 @@ export const process = [
 ]
 
 export const faqs = [
-  { q: "How much does a website cost?", a: "Most sites fall into one of three fixed-price plans. You get an exact quote after the first call, before anything is paid." },
+  { q: "How much does a website cost?", a: "Most sites fall into one of three plans with fixed prices. You get an exact quote after the first call, before anything is paid." },
   { q: "How long does it take?", a: "A landing page takes one to two weeks. A full business site usually takes three to four, depending on how quickly content arrives." },
   { q: "Can I edit the site myself?", a: "Yes. Business and Commerce sites come with a simple editor for text, images and blog posts, plus a short training call." },
   { q: "Do you write the words?", a: "We polish what you give us and fill the gaps. If you need everything written from scratch, we will include it in the quote." },
+  { q: "Can you redesign the site I already have?", a: "Yes. We keep what works, rebuild the rest so it loads fast and looks current, and move your content across." },
+  { q: "Who owns the site when it is done?", a: "You do. The domain, the code and the content are yours, and we hand everything over at launch." },
+  { q: "What happens after launch?", a: "You can run the site yourself, or add the care plan for LKR 4,000 a month and we look after hosting, backups, updates and small edits." },
   { q: "What do I need to get started?", a: "Just a call. Logos, photos and copy help, but we can work out what is missing together." },
 ]
 
