@@ -26,8 +26,16 @@ jobs:
       - run: npm ci
       # The site lives at /<repo name>/, so build with that base path
       - run: npm run build -- --base "/${{ github.event.repository.name }}/"
+        env:
+          # Contact form email (docs/email-setup.md). Set under Settings > Secrets and variables > Actions > Variables.
+          VITE_EMAILJS_SERVICE_ID: ${{ vars.EMAILJS_SERVICE_ID }}
+          VITE_EMAILJS_NOTIFY_TEMPLATE: ${{ vars.EMAILJS_NOTIFY_TEMPLATE }}
+          VITE_EMAILJS_REPLY_TEMPLATE: ${{ vars.EMAILJS_REPLY_TEMPLATE }}
+          VITE_EMAILJS_PUBLIC_KEY: ${{ vars.EMAILJS_PUBLIC_KEY }}
       # Pages has no server routing: serve the app for any unknown path, so /pricing etc. load directly
       - run: cp dist/index.html dist/404.html
+      # Give every page its own copy too, so /pricing etc. answer 200 instead of 404 (better for Google and link previews)
+      - run: for r in services work pricing about contact privacy terms; do mkdir -p "dist/$r" && cp dist/index.html "dist/$r/index.html"; done
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

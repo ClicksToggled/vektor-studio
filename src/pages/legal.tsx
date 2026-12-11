@@ -32,7 +32,7 @@ export function Privacy() {
       <Section className="pt-8 md:pt-12">
         <div className="max-w-[70ch]">
           <Block title="The short version">
-            <p>This site does not use cookies, analytics or tracking. We only see what you choose to send us by email.</p>
+            <p>This site does not use cookies, analytics or tracking. We only see what you choose to send us through the contact form or by email.</p>
           </Block>
           <Block title="Who we are">
             <p>
@@ -41,10 +41,18 @@ export function Privacy() {
           </Block>
           <Block title="What we collect">
             <p>
-              The <Link to="/contact" className={link}>contact form</Link> does not send anything to us by itself. It opens your own email app with
-              your details filled in, and nothing reaches us until you press send there.
+              When you send the <Link to="/contact" className={link}>contact form</Link>, we receive your name, email address and what you write,
+              such as your business name, website, the plan you picked and your project details. You also get an automatic email confirming we have them.
             </p>
-            <p>When you email us, we receive your name, email address and whatever you write, such as your business name, website and project details.</p>
+            <p>
+              The form sends these emails through EmailJS, a service that delivers them to our inbox and yours. EmailJS handles your details only to
+              deliver the emails. Their{" "}
+              <a href="https://www.emailjs.com/legal/privacy-policy/" className={link} target="_blank" rel="noreferrer">
+                privacy policy
+              </a>{" "}
+              explains how.
+            </p>
+            <p>When you email us directly, we receive the same kinds of details.</p>
           </Block>
           <Block title="How we use it">
             <p>We use your message only to reply, understand your project and prepare a quote. We do not sell it, and we do not share it with anyone outside the studio.</p>
