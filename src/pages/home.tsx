@@ -2,6 +2,7 @@ import { brandList, HeroBlock } from "@/components/ui/hero-01"
 import BrandSlider from "@/components/ui/hero-01-utils/brand-slider"
 import { ProcessRoute, ServiceDeal } from "@/components/site/blocks"
 import { CloseBand, Faq, PlanCard, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
+import { TaglineReveal } from "@/components/site/tagline-reveal"
 import { plans } from "@/lib/site"
 
 export default function Home() {
@@ -10,6 +11,14 @@ export default function Home() {
       <HeroBlock />
 
       <ServiceDeal />
+
+      <TaglineReveal
+        lines={[
+          "A website that says what you do,",
+          "shows what it costs",
+          "and makes it easy to get in touch.",
+        ]}
+      />
 
       <Section className="border-y border-ink/[0.09] bg-linen">
         <SectionHead title="How a project runs." text="Our logo is the route every project takes: where you start, the work in the middle, and the result you launch." />
