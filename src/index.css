@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/manrope";
+
+/* Vektor Studio, Ivory and gold: ivory grounds, ink type, one metallic gold */
+:root {
+  --radius: 0.875rem;
+  --background: #f6f2e9;
+  --foreground: #1a1712;
+  --card: #fffdf7;
+  --card-foreground: #1a1712;
+  --popover: #fffdf7;
+  --popover-foreground: #1a1712;
+  --primary: #9a6a10;
+  --primary-foreground: #1d1406;
+  --secondary: #efe9dc;
+  --secondary-foreground: #1a1712;
+  --muted: #efe9dc;
+  --muted-foreground: #6e675b;
+  --accent: #efe9dc;
+  --accent-foreground: #1a1712;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --border: #e4dccb;
+  --input: #d6ccb8;
+  --ring: #9a6a10;
+  /* the gold finish: pale gold at the edges, deep amber through the middle, like polished metal */
+  --gold-gradient: linear-gradient(90deg, #f3c463 0%, #fcd992 15%, #fbbe48 33%, #f8a823 50%, #fbbf4f 68%, #fde0a4 86%, #f5cd85 100%);
+  --gold-text-gradient: linear-gradient(90deg, #a8700c, #d8961a 45%, #8c5d08);
+}
+
+@theme inline {
+  --ease-gold: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ivory: #f6f2e9;
+  --color-linen: #efe9dc;
+  --color-stone: #e4dccb;
+  --color-umber: #6e675b;
+  --color-ink: #1a1712;
+  --color-paper: #f6f2e9;
+  --color-gold-deep: #9a6a10;
+  --color-gold-edge: #b8882f;
+  --color-gold-ink: #1d1406;
+  --color-gold-bright: #f8a823;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: light; scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01";
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.035em; text-wrap: balance; }
+  ::selection { background: #fbd38a; color: #1a1712; }
+}
+
+/* Gold as a fill (badges, dots, chips) */
+@utility bg-gold {
+  background-image: var(--gold-gradient);
+}
+@utility text-gold {
+  background-image: var(--gold-text-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* The gold finish for buttons: polished gradient, thin darker rim, a sheen that sweeps across on hover, a press on click */
+@utility gold-finish {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--color-gold-ink);
+  border: 1px solid var(--color-gold-edge);
+  background-image: var(--gold-gradient);
+  background-size: 160% 100%;
+  background-position: 0% 0;
+  box-shadow: inset 0 1px 0 #ffffffa6, inset 0 -1px 0 #7a46001f, 0 1px 2px #5a37002e, 0 10px 24px -14px #c8820fb3;
+  transition: background-position 0.8s var(--ease-gold), transform 0.5s var(--ease-gold), box-shadow 0.3s var(--ease-gold);
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(105deg, transparent 30%, #ffffffb0 48%, transparent 66%);
+    transform: translateX(-130%);
+    transition: transform 1s var(--ease-gold);
+    pointer-events: none;
+  }
+  &:hover {
+    background-position: 60% 0;
+    transform: translateY(-1px);
+    box-shadow: inset 0 1px 0 #ffffffb8, inset 0 -1px 0 #7a46001f, 0 2px 4px #5a37002e, 0 16px 32px -14px #d48a0fcc;
+  }
+  &:hover::after { transform: translateX(130%); }
+  &:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: inset 0 2px 4px #7a460033, 0 1px 2px #5a37002e;
+  }
+}
+
+/* Light page openings: ivory with a soft gold glow */
+.bg-ivory-glow {
+  background:
+    radial-gradient(50% 60% at 6% 100%, #f8a8232e, transparent 70%),
+    radial-gradient(55% 65% at 96% 0%, #fcd99257, transparent 70%),
+    #f6f2e9;
+}
+/* Dark ink panels (closing band, process route), where gold reads like the reference */
+.bg-ink-panel {
+  background:
+    radial-gradient(60% 55% at 50% 0%, #f8a8232b, transparent 70%),
+    radial-gradient(45% 50% at 100% 100%, #fcd9921a, transparent 70%),
+    #1a1712;
+}
+
+/* hero entrance, once on load */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.enter > * { animation: rise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.enter > *:nth-child(2) { animation-delay: 0.08s; }
+.enter > *:nth-child(3) { animation-delay: 0.16s; }
+.enter > *:nth-child(4) { animation-delay: 0.24s; }
+.enter > *:nth-child(5) { animation-delay: 0.32s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

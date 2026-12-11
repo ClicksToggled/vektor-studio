@@ -1,0 +1,166 @@
+/*
+ * Everything you are likely to edit lives here: contact details, prices, services.
+ * PRICES AND TIMELINES ARE PLACEHOLDERS: set your own before launch.
+ */
+
+export const site = {
+  name: "Vektor Studio",
+  email: "hello@vektor.example", // TODO: your real address
+  replyTime: "one working day",
+  currency: "$",
+}
+
+export const nav = [
+  { title: "Home", href: "/" },
+  { title: "Services", href: "/services" },
+  { title: "Work", href: "/work" },
+  { title: "Pricing", href: "/pricing" },
+  { title: "About", href: "/about" },
+  { title: "Contact", href: "/contact" },
+]
+
+export type Plan = {
+  id: string
+  name: string
+  price: string
+  from?: boolean
+  per?: string
+  timeline: string
+  forWho: string
+  includes: string[]
+  featured?: boolean
+}
+
+export const plans: Plan[] = [
+  {
+    id: "launch",
+    name: "Launch",
+    price: "900",
+    timeline: "1 to 2 weeks",
+    forWho: "A sharp one-page site or landing page for a new business, product or event.",
+    includes: [
+      "One long page, up to 6 sections",
+      "Copy polish and layout from your notes",
+      "Contact form to your inbox",
+      "Mobile, speed and SEO basics",
+      "Domain and hosting set up",
+    ],
+  },
+  {
+    id: "business",
+    name: "Business",
+    price: "2,400",
+    timeline: "3 to 4 weeks",
+    forWho: "A full website for an established business that wants more enquiries.",
+    includes: [
+      "Up to 6 pages, designed to your brand",
+      "Edit text and images yourself (CMS)",
+      "Booking, quote or enquiry forms",
+      "Google Business and analytics set up",
+      "Two rounds of revisions",
+      "30 days of fixes after launch",
+    ],
+    featured: true,
+  },
+  {
+    id: "commerce",
+    name: "Commerce",
+    price: "4,500",
+    from: true,
+    timeline: "5 to 8 weeks",
+    forWho: "An online shop or a custom build with payments, accounts or integrations.",
+    includes: [
+      "Everything in Business",
+      "Shop on Shopify or a custom checkout",
+      "Product, shipping and tax set up",
+      "Payment and email integrations",
+      "Training call for your team",
+    ],
+  },
+]
+
+export const care = {
+  name: "Care plan",
+  price: "49",
+  per: "month",
+  includes: [
+    "Hosting, SSL and backups",
+    "Security and plugin updates",
+    "Up to 1 hour of edits a month",
+    "Monthly visitor report",
+  ],
+}
+
+export type Service = {
+  id: string
+  title: string
+  line: string
+  points: string[]
+  from: string
+}
+
+export const services: Service[] = [
+  {
+    id: "new-website",
+    title: "New websites",
+    line: "A custom site that explains what you do in five seconds and makes it easy to get in touch.",
+    points: ["Strategy call and sitemap", "Custom design, no templates", "Built fast on modern tools", "Launch, domain and hosting handled"],
+    from: "Business plan",
+  },
+  {
+    id: "redesign",
+    title: "Redesigns",
+    line: "Your current site, rebuilt to look current, load fast and turn visitors into enquiries.",
+    points: ["Audit of what works now", "Content kept, structure improved", "Redirects so you keep your Google ranking", "Before and after speed check"],
+    from: "Business plan",
+  },
+  {
+    id: "landing",
+    title: "Landing pages",
+    line: "One focused page for a launch, an ad campaign or a single offer.",
+    points: ["One clear action", "Written to convert", "Analytics and pixel ready", "Live in under two weeks"],
+    from: "Launch plan",
+  },
+  {
+    id: "shop",
+    title: "Online shops",
+    line: "A shop that is simple to run and easy to buy from, on Shopify or a custom stack.",
+    points: ["Product pages that sell", "Payments and shipping set up", "Stock and order emails", "Training for your team"],
+    from: "Commerce plan",
+  },
+  {
+    id: "ai",
+    title: "AI assistants",
+    line: "Add a chat assistant that answers common questions and books calls while you sleep.",
+    points: ["Trained on your own pages and FAQs", "Hands over to you by email", "Works on any plan", "Monthly review of questions asked"],
+    from: "Add-on to any plan",
+  },
+  {
+    id: "care",
+    title: "Care and updates",
+    line: "Hosting, backups, updates and small edits, so your site never goes stale.",
+    points: ["Hosting and SSL included", "Updates and backups", "An hour of edits each month", "Monthly visitor report"],
+    from: "Care plan",
+  },
+]
+
+export const process = [
+  { step: "Start", title: "A 20 minute call", text: "You tell us about the business, who you want to reach and what the site has to do. We send a fixed quote within a day." },
+  { step: "The work", title: "Design, then build", text: "You see the design before a line of code. Once you approve it, we build, test on every screen size and load your content." },
+  { step: "Result", title: "Launch and look after", text: "We connect the domain, set up analytics and hand over the keys. Your site goes live and we stay on call." },
+]
+
+export const faqs = [
+  { q: "How much does a website cost?", a: "Most sites fall into one of three fixed-price plans. You get an exact quote after the first call, before anything is paid." },
+  { q: "How long does it take?", a: "A landing page takes one to two weeks. A full business site usually takes three to four, depending on how quickly content arrives." },
+  { q: "Can I edit the site myself?", a: "Yes. Business and Commerce sites come with a simple editor for text, images and blog posts, plus a short training call." },
+  { q: "Do you write the words?", a: "We polish what you give us and fill the gaps. If you need everything written from scratch, we will include it in the quote." },
+  { q: "What do I need to get started?", a: "Just a call. Logos, photos and copy help, but we can work out what is missing together." },
+]
+
+/** Colours of the moving mist behind the home hero. Swap these when trying a new palette. */
+export const heroGradient = {
+  background: "#f6f2e9", // Ivory
+  tint: "#f0a42a", // Amber gold
+  highlight: "#ffe1a0", // Honey
+}
