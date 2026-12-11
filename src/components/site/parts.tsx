@@ -7,7 +7,8 @@ import Header from "@/components/ui/hero-01-utils/header"
 import { navigationData } from "@/components/ui/hero-01"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
-import { faqs, nav, site, type Plan } from "@/lib/site"
+import { AnimatedGradient } from "@/components/ui/animated-gradient"
+import { faqs, heroGradient, nav, site, type Plan } from "@/lib/site"
 
 export function Wrap({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cn("mx-auto w-full max-w-[1240px] px-5 md:px-8", className)}>{children}</div>
@@ -34,11 +35,14 @@ export function SectionHead({ title, text, action }: { title: ReactNode; text?: 
   )
 }
 
-/** A page's opening band for inner pages, on ivory with a soft gold glow. */
+/** A page's opening band for inner pages, over the same moving gold mist as the home hero. */
 export function PageHero({ title, text, children }: { title: ReactNode; text: ReactNode; children?: ReactNode }) {
   return (
-    <section className="bg-ivory-glow relative overflow-hidden pt-[72px]">
-      <VektorMark className="pointer-events-none absolute -right-[8%] -top-[10%] w-[44%] max-w-[560px] text-ink/[0.04]" />
+    <section className="relative isolate overflow-hidden pt-[72px]">
+      <AnimatedGradient variant="mist" speed={0.35} opacity={0.75} colors={heroGradient} className="absolute inset-0 -z-10" />
+      {/* a soft ivory veil behind the words, and a fade into the page below */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(60%_75%_at_18%_55%,rgba(246,242,233,0.85),transparent_75%)]" />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-24 bg-gradient-to-b from-transparent to-ivory" />
       <Wrap className="enter pb-16 pt-16 md:pb-24 md:pt-24">
         <h1 className="max-w-[16ch] text-[clamp(40px,6.4vw,80px)] font-extrabold leading-[0.98] text-ink">{title}</h1>
         <p className="mt-6 max-w-[58ch] text-lg font-medium leading-relaxed text-umber">{text}</p>

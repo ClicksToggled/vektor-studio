@@ -80,7 +80,7 @@ export const plans: Plan[] = [
 
 export const care = {
   name: "Care plan",
-  price: "", // TODO: set a monthly price in LKR; empty shows "Priced on request"
+  price: "4,000",
   per: "month",
   includes: [
     "Hosting, SSL and backups",
