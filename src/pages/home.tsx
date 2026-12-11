@@ -1,6 +1,6 @@
 import { brandList, HeroBlock } from "@/components/ui/hero-01"
 import BrandSlider from "@/components/ui/hero-01-utils/brand-slider"
-import { ProcessRoute, ServiceDeal } from "@/components/site/blocks"
+import { ProcessChapters, ServiceDeal } from "@/components/site/blocks"
 import { CloseBand, Faq, PlanCard, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
 import { TaglineReveal } from "@/components/site/tagline-reveal"
 import { plans } from "@/lib/site"
@@ -20,10 +20,7 @@ export default function Home() {
         ]}
       />
 
-      <Section className="border-y border-ink/[0.09] bg-linen">
-        <SectionHead title="How a project runs." text="Our logo is the route every project takes: where you start, the work in the middle, and the result you launch." />
-        <ProcessRoute />
-      </Section>
+      <ProcessChapters title="How a project runs." text="Three steps from your idea to a live website. All you need to bring is the idea." />
 
       <Section>
         <SectionHead title="Fixed prices, no surprises." text="Pick the plan that fits. You get an exact quote after the first call, before anything is paid." action={<SecondaryCta to="/pricing">Compare plans</SecondaryCta>} />

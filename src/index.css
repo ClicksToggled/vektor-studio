@@ -209,3 +209,11 @@
 .glow-card:hover > .glow-halo {
   opacity: 0.85;
 }
+
+/* Hide the page's own scroll bar; the page still scrolls with the wheel, trackpad, touch and keyboard. */
+html {
+  scrollbar-width: none;
+}
+html::-webkit-scrollbar {
+  display: none;
+}

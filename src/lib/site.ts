@@ -144,9 +144,9 @@ export const services: Service[] = [
 ]
 
 export const process = [
-  { step: "Start", title: "A 20 minute call", text: "Tell us your idea or what your business needs: who the site is for and what it has to do. We send a fixed quote within a day." },
-  { step: "The work", title: "Design, then build", text: "You see the design before a line of code. Once you approve it, we build, test on every screen size and load your content." },
-  { step: "Result", title: "Finish and launch", text: "We polish every page, connect your domain and set up analytics. Then your site goes live." },
+  { step: "Step 1 · You", title: "Tell us your idea.", text: "Book a 20 minute call and tell us what you have in mind. A rough idea is enough, we ask the right questions. You get a fixed quote within a day." },
+  { step: "Step 2 · We", title: "We design it and build it.", text: "You see the design first and change anything you like. Once you approve it, we build it and test it on phones, tablets and desktops." },
+  { step: "Step 3 · We", title: "We finish it and launch it.", text: "We polish every page, connect your domain and set up analytics. Then your site goes live, and it is yours." },
 ]
 
 export const faqs = [

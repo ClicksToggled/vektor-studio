@@ -1,11 +1,13 @@
+import { useEffect, useRef, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowUpRight, Bot, LayoutTemplate, MousePointerClick, RefreshCw, ShieldCheck, ShoppingBag } from "lucide-react"
+import { ArrowRight, ArrowUpRight, Bot, LayoutTemplate, MousePointerClick, RefreshCw, ShieldCheck, ShoppingBag } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 import { VektorMark } from "@/components/brand/logo"
 import { BrowserFrame, type Concept } from "@/components/site/concepts"
 import { process, services } from "@/lib/site"
 import { cn } from "@/lib/utils"
+import { Wrap } from "@/components/site/parts"
 import { CardDeal, type DealCard } from "@/components/ui/card-deal"
 import { GlowCard } from "@/components/ui/spotlight-card"
 
@@ -157,5 +159,65 @@ export function ConceptCard({ c, className, size = "md" }: { c: Concept; classNa
       </div>
       <p className="mt-2 max-w-[52ch] text-[15px] font-medium text-umber">{c.brief}</p>
     </article>
+  )
+}
+
+/**
+ * How a project runs, as three chapters on a dark band. The big gold step number on the left changes
+ * as each step on the right reaches the middle of the screen; the current step is bright, the others dim.
+ */
+export function ProcessChapters({ title, text }: { title: string; text: string }) {
+  const [active, setActive] = useState(0)
+  const rows = useRef<(HTMLLIElement | null)[]>([])
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(Number((e.target as HTMLElement).dataset.i))),
+      { rootMargin: "-45% 0px -45% 0px" },
+    )
+    rows.current.forEach((r) => r && io.observe(r))
+    return () => io.disconnect()
+  }, [])
+  return (
+    <section className="bg-ink py-20 text-ivory md:py-28">
+      <Wrap className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+        <div className="lg:sticky lg:top-28 lg:self-start">
+          <h2 className="text-[clamp(32px,4.4vw,56px)] font-extrabold leading-[1.02]">{title}</h2>
+          <p className="mt-5 max-w-[40ch] text-[17px] font-medium leading-relaxed text-ivory/65">{text}</p>
+          <div aria-hidden className="mt-12 hidden items-end gap-6 lg:flex">
+            <span
+              key={active}
+              className="text-gold animate-in fade-in slide-in-from-bottom-4 text-[160px] font-extrabold leading-[0.8] tracking-[-0.06em] duration-500 motion-reduce:animate-none"
+            >
+              0{active + 1}
+            </span>
+            <span className="mb-3 text-lg font-bold text-ivory/50">of 0{process.length}</span>
+          </div>
+        </div>
+        <ol>
+          {process.map((s, i) => (
+            <li
+              key={s.title}
+              ref={(el) => {
+                rows.current[i] = el
+              }}
+              data-i={i}
+              className={cn(
+                "border-t border-ivory/15 py-10 transition-opacity duration-500 first:border-t-0 first:pt-0 lg:py-16",
+                i === active ? "opacity-100" : "lg:opacity-35",
+              )}
+            >
+              <p className="text-sm font-bold text-gold">{s.step}</p>
+              <h3 className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] md:text-5xl">{s.title}</h3>
+              <p className="mt-4 max-w-[44ch] text-[17px] font-medium leading-relaxed text-ivory/70">{s.text}</p>
+              {i === 0 && (
+                <Link to="/contact" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold hover:underline">
+                  Book your call <ArrowRight className="size-4" />
+                </Link>
+              )}
+            </li>
+          ))}
+        </ol>
+      </Wrap>
+    </section>
   )
 }
