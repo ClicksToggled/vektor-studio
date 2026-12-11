@@ -1,6 +1,7 @@
 import { Check } from "lucide-react"
-import { CloseBand, Faq, PageHero, PlanCard, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
-import { care, plans, site } from "@/lib/site"
+import { CoinPlanCards } from "@/components/site/coin-plans"
+import { CloseBand, Faq, PageHero, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
+import { care, site } from "@/lib/site"
 
 export default function Pricing() {
   return (
@@ -10,11 +11,7 @@ export default function Pricing() {
         text="Three plans with fixed prices and an optional care plan. After a short call you get an exact quote in writing, and nothing is paid until you approve it."
       />
       <Section className="pt-12 md:pt-16">
-        <div className="grid gap-3 lg:grid-cols-3">
-          {plans.map((p) => (
-            <PlanCard key={p.id} plan={p} glow />
-          ))}
-        </div>
+        <CoinPlanCards />
 
         <div className="mt-3 grid gap-8 rounded-3xl border border-ink/[0.09] bg-card p-7 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:p-8">
           <div>
