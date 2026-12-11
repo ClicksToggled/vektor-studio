@@ -7,6 +7,7 @@ import { BrowserFrame, type Concept } from "@/components/site/concepts"
 import { process, services } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { CardDeal, type DealCard } from "@/components/ui/card-deal"
+import { GlowCard } from "@/components/ui/spotlight-card"
 
 export const serviceIcons: Record<string, LucideIcon> = {
   "new-website": LayoutTemplate,
@@ -108,7 +109,7 @@ export function ProcessRoute() {
       </div>
       <ol className="space-y-3">
         {process.map((p, i) => (
-          <li key={p.step} className="grid grid-cols-[56px_1fr] gap-5 rounded-3xl border border-ink/[0.09] bg-card p-6 md:p-7">
+          <GlowCard as="li" key={p.step} className="grid grid-cols-[56px_1fr] gap-5 rounded-3xl border border-ink/[0.09] bg-card p-6 md:p-7">
             <span className="grid size-14 place-items-center rounded-2xl bg-ink/[0.04]">
               <svg viewBox="0 0 56 56" className="size-9" aria-hidden>
                 {i === 0 && <circle cx="28" cy="28" r="16" fill="none" stroke="#1a1712" strokeWidth="9" />}
@@ -133,7 +134,7 @@ export function ProcessRoute() {
               <h3 className="mt-1 text-2xl font-extrabold text-ink">{p.title}</h3>
               <p className="mt-2 text-[15px] font-medium leading-relaxed text-umber">{p.text}</p>
             </div>
-          </li>
+          </GlowCard>
         ))}
       </ol>
     </div>

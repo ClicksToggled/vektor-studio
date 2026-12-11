@@ -1,4 +1,5 @@
 import { ProcessRoute } from "@/components/site/blocks"
+import { GlowCard } from "@/components/ui/spotlight-card"
 import { CloseBand, PageHero, Section, SectionHead } from "@/components/site/parts"
 import BrandSlider from "@/components/ui/hero-01-utils/brand-slider"
 import { brandList } from "@/components/ui/hero-01"
@@ -21,10 +22,10 @@ export default function About() {
         <SectionHead title="What we care about." text="Four rules every site we ship has to pass." />
         <div className="grid gap-3 sm:grid-cols-2">
           {principles.map((p) => (
-            <div key={p.title} className="rounded-3xl border border-ink/[0.09] bg-card p-7 md:p-8">
+            <GlowCard key={p.title} className="rounded-3xl border border-ink/[0.09] bg-card p-7 md:p-8">
               <h3 className="text-2xl font-extrabold text-ink">{p.title}</h3>
               <p className="mt-3 text-[15px] font-medium leading-relaxed text-umber">{p.text}</p>
-            </div>
+            </GlowCard>
           ))}
         </div>
       </Section>

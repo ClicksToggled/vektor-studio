@@ -6,6 +6,7 @@ import { Logo, VektorMark } from "@/components/brand/logo"
 import Header from "@/components/ui/hero-01-utils/header"
 import { navigationData } from "@/components/ui/hero-01"
 import { Button } from "@/components/ui/button"
+import { GlowCard } from "@/components/ui/spotlight-card"
 import { cn } from "@/lib/utils"
 import { AnimatedGradient } from "@/components/ui/animated-gradient"
 import { faqs, heroGradient, nav, site, type Plan } from "@/lib/site"
@@ -75,9 +76,11 @@ export function SecondaryCta({ to, children, className }: { to: string; children
   )
 }
 
-export function PlanCard({ plan }: { plan: Plan }) {
+export function PlanCard({ plan, glow = false }: { plan: Plan; glow?: boolean }) {
+  const Card = glow ? GlowCard : "article"
   return (
-    <article
+    <Card
+      {...(glow ? { as: "article", borderWidth: plan.featured ? 2 : 1 } : {})}
       className={cn(
         "relative flex flex-col rounded-3xl border p-7 transition-transform duration-300 hover:-translate-y-0.5 md:p-8",
         plan.featured
@@ -113,7 +116,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       >
         <Link to={`/contact?plan=${plan.id}`}>Get a {plan.name} quote</Link>
       </Button>
-    </article>
+    </Card>
   )
 }
 

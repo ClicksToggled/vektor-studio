@@ -12,7 +12,7 @@ export default function Pricing() {
       <Section className="pt-12 md:pt-16">
         <div className="grid gap-3 lg:grid-cols-3">
           {plans.map((p) => (
-            <PlanCard key={p.id} plan={p} />
+            <PlanCard key={p.id} plan={p} glow />
           ))}
         </div>
 
