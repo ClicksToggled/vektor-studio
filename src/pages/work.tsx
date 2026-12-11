@@ -51,8 +51,8 @@ export default function Work() {
           {projects.map((p, i) => (
             <li key={p.id} className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
               <WorkReel
-                src={`${base}work/${p.id}.mp4`}
-                poster={`${base}work/${p.id}.jpg`}
+                src={`${base}projects/${p.id}.mp4`}
+                poster={`${base}projects/${p.id}.jpg`}
                 label={`${p.name} video`}
                 className={cn("lg:col-span-8", i % 2 === 1 && "lg:order-2")}
               />
