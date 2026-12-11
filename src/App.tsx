@@ -9,6 +9,7 @@ import Work from "@/pages/work"
 import Pricing from "@/pages/pricing"
 import About from "@/pages/about"
 import Contact from "@/pages/contact"
+import NotFound from "@/pages/not-found"
 
 export default function App() {
   return (
@@ -21,7 +22,7 @@ export default function App() {
           <Route path="pricing" element={<Pricing />} />
           <Route path="about" element={<About />} />
           <Route path="contact" element={<Contact />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
     </Router>
