@@ -125,9 +125,9 @@ export function ProcessChapters({ title, text }: { title: string; text: string }
           <div aria-hidden className="mt-12 hidden items-end gap-6 lg:flex">
             <span
               key={active}
-              className="text-gold animate-in fade-in slide-in-from-bottom-4 text-[160px] font-extrabold leading-[0.8] tracking-[-0.06em] duration-500 motion-reduce:animate-none"
+              className="animate-in fade-in slide-in-from-bottom-4 text-[160px] font-extrabold leading-[0.8] tracking-[-0.06em] duration-500 motion-reduce:animate-none"
             >
-              0{active + 1}
+              <span className="text-gold-shine inline-block pr-[0.06em]">0{active + 1}</span>
             </span>
             <span className="mb-3 text-lg font-bold text-ivory/50">of 0{process.length}</span>
           </div>
@@ -145,12 +145,13 @@ export function ProcessChapters({ title, text }: { title: string; text: string }
                 i === active ? "opacity-100" : "lg:opacity-35",
               )}
             >
-              <p className="text-sm font-bold text-gold">{s.step}</p>
+              <p className="text-gold-bright w-fit text-sm font-bold">{s.step}</p>
               <h3 className="mt-3 text-3xl font-extrabold leading-[1.05] tracking-[-0.02em] md:text-5xl">{s.title}</h3>
               <p className="mt-4 max-w-[44ch] text-[17px] font-medium leading-relaxed text-ivory/70">{s.text}</p>
               {i === 0 && (
-                <Link to="/contact" className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-gold hover:underline">
-                  Book your call <ArrowRight className="size-4" />
+                <Link to="/contact" className="group/cta mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold">
+                  <span className="text-gold-bright underline decoration-transparent underline-offset-4 transition-colors group-hover/cta:decoration-[#f8a823]">Book your call</span>
+                  <ArrowRight className="size-4 text-[#fbbe48] transition-transform duration-300 group-hover/cta:translate-x-0.5" />
                 </Link>
               )}
             </li>

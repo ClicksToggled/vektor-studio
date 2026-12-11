@@ -88,6 +88,29 @@
 @utility bg-gold {
   background-image: var(--gold-gradient);
 }
+/* Gold text in the same bright gradient as the gold buttons, for dark backgrounds. */
+@utility text-gold-bright {
+  background-image: var(--gold-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* Bright gold text with the buttons' sheen sweeping across it once, each time it appears. */
+@utility text-gold-shine {
+  background-image: linear-gradient(105deg, transparent 38%, #ffffffd9 50%, transparent 62%), var(--gold-gradient);
+  background-size: 300% 100%, 100% 100%;
+  background-position: 120% 0, 0 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-sheen 1.4s var(--ease-gold) 0.25s both;
+  @media (prefers-reduced-motion: reduce) { animation: none; }
+}
+@keyframes gold-sheen {
+  from { background-position: 120% 0, 0 0; }
+  to { background-position: -20% 0, 0 0; }
+}
 @utility text-gold {
   background-image: var(--gold-text-gradient);
   -webkit-background-clip: text;
