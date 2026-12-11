@@ -14,7 +14,7 @@ type Fields = { name: string; email: string; business: string; website: string; 
 type Errors = Partial<Record<keyof Fields, string>>
 
 const budgets = [
-  ...plans.map((p) => `${p.name} (${p.from ? "from " : ""}${site.currency}${p.price})`),
+  ...plans.map((p) => `${p.name} (${p.from ? "from " : ""}${site.currency} ${p.price})`),
   "Not sure yet",
 ]
 

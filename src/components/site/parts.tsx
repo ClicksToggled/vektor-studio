@@ -88,10 +88,8 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <p className="mt-3 min-h-[3.2em] text-[15px] font-medium text-umber">{plan.forWho}</p>
       <p className="mt-6 flex items-baseline gap-1.5 text-ink">
         {plan.from && <span className="text-sm font-semibold text-umber">from</span>}
-        <span className="text-5xl font-extrabold tracking-[-0.04em]">
-          {site.currency}
-          {plan.price}
-        </span>
+        <span className="text-xl font-bold text-umber">{site.currency}</span>
+        <span className="text-5xl font-extrabold tracking-[-0.04em]">{plan.price}</span>
       </p>
       <p className="mt-1 text-sm font-semibold text-umber">One-off price, ready in {plan.timeline}</p>
       <ul className="mt-7 space-y-3 border-t border-ink/[0.09] pt-6 text-[15px] font-medium text-umber">

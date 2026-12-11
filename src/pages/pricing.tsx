@@ -19,13 +19,15 @@ export default function Pricing() {
         <div className="mt-3 grid gap-8 rounded-3xl border border-ink/[0.09] bg-card p-7 md:grid-cols-[1fr_1.4fr_auto] md:items-center md:p-8">
           <div>
             <h3 className="text-2xl font-extrabold text-ink">{care.name}</h3>
-            <p className="mt-2 flex items-baseline gap-1 text-ink">
-              <span className="text-4xl font-extrabold tracking-[-0.04em]">
-                {site.currency}
-                {care.price}
-              </span>
-              <span className="text-sm font-semibold text-umber">a {care.per}</span>
-            </p>
+            {care.price ? (
+              <p className="mt-2 flex items-baseline gap-1.5 text-ink">
+                <span className="text-lg font-bold text-umber">{site.currency}</span>
+                <span className="text-4xl font-extrabold tracking-[-0.04em]">{care.price}</span>
+                <span className="text-sm font-semibold text-umber">a {care.per}</span>
+              </p>
+            ) : (
+              <p className="mt-2 text-lg font-bold text-umber">Priced on request</p>
+            )}
           </div>
           <ul className="grid gap-2 text-[15px] font-medium text-umber sm:grid-cols-2">
             {care.includes.map((i) => (

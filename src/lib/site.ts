@@ -7,7 +7,7 @@ export const site = {
   name: "Vektor Studio",
   email: "hello@vektor.example", // TODO: your real address
   replyTime: "one working day",
-  currency: "$",
+  currency: "LKR",
 }
 
 export const nav = [
@@ -35,7 +35,7 @@ export const plans: Plan[] = [
   {
     id: "launch",
     name: "Launch",
-    price: "900",
+    price: "5,000",
     timeline: "1 to 2 weeks",
     forWho: "A sharp one-page site or landing page for a new business, product or event.",
     includes: [
@@ -49,7 +49,7 @@ export const plans: Plan[] = [
   {
     id: "business",
     name: "Business",
-    price: "2,400",
+    price: "10,000",
     timeline: "3 to 4 weeks",
     forWho: "A full website for an established business that wants more enquiries.",
     includes: [
@@ -65,8 +65,7 @@ export const plans: Plan[] = [
   {
     id: "commerce",
     name: "Commerce",
-    price: "4,500",
-    from: true,
+    price: "15,000",
     timeline: "5 to 8 weeks",
     forWho: "An online shop or a custom build with payments, accounts or integrations.",
     includes: [
@@ -81,7 +80,7 @@ export const plans: Plan[] = [
 
 export const care = {
   name: "Care plan",
-  price: "49",
+  price: "", // TODO: set a monthly price in LKR; empty shows "Priced on request"
   per: "month",
   includes: [
     "Hosting, SSL and backups",
@@ -145,9 +144,9 @@ export const services: Service[] = [
 ]
 
 export const process = [
-  { step: "Start", title: "A 20 minute call", text: "You tell us about the business, who you want to reach and what the site has to do. We send a fixed quote within a day." },
+  { step: "Start", title: "A 20 minute call", text: "Tell us your idea or what your business needs: who the site is for and what it has to do. We send a fixed quote within a day." },
   { step: "The work", title: "Design, then build", text: "You see the design before a line of code. Once you approve it, we build, test on every screen size and load your content." },
-  { step: "Result", title: "Launch and look after", text: "We connect the domain, set up analytics and hand over the keys. Your site goes live and we stay on call." },
+  { step: "Result", title: "Finish and launch", text: "We polish every page, connect your domain and set up analytics. Then your site goes live." },
 ]
 
 export const faqs = [

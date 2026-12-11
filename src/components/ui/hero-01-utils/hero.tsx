@@ -35,7 +35,7 @@ export default function HeroSection({ avatarList = [] }: { avatarList?: AvatarLi
 
           <p className="mt-6 max-w-[56ch] text-[17px] font-medium leading-relaxed text-umber md:text-lg">
             Vektor Studio designs and builds custom websites for small businesses, startups and creators.
-            Fixed prices from {site.currency}
+            Fixed prices from {site.currency}{" "}
             {from}, live in as little as two weeks.
           </p>
 

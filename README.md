@@ -73,5 +73,5 @@ Every push to `main` builds the site and publishes it to GitHub Pages through `.
 ## Still to do
 
 - Connect the contact form to a sending service, so enquiries arrive without the visitor's email app
-- Replace the placeholder prices and the `hello@vektor.example` address
+- Set the care plan's monthly price (in `src/lib/site.ts`) and replace the `hello@vektor.example` address
 - Point a custom domain at the site
