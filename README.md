@@ -14,15 +14,21 @@
 
 ![Vektor Studio](docs/preview.png)
 
+## Launch video
+
+[![Watch the 22 second Vektor Studio launch video](docs/launch-video.jpg)](docs/launch-video.mp4)
+
+A 22 second launch video with its own music: the V route draws itself, then the real work, the fixed prices and the three steps. Click the picture to play it, or download [launch-video.mp4](docs/launch-video.mp4).
+
 ## Pages
 
 | Page | What it does |
 | --- | --- |
 | Home | Hero over a moving gold mist, the six services dealt in as you scroll, how a project runs, pricing, questions and a closing call to action |
 | Services | Each service in detail: new sites, redesigns, landing pages, online shops, AI assistants, care and updates |
-| Work | Sample sites for four trades |
-| Pricing | Launch, Business and Commerce plans, plus a monthly care plan |
-| About | How the studio works and why the logo is a route |
+| Work | Four real projects (Metro Bus, Rawalaking, LineOfSight, Larp Ledger) as silent videos that play when they reach the screen |
+| Pricing | Launch, Business and Commerce plans, each with a 3D Vektor coin that flips on hover, plus a monthly care plan |
+| About | How the studio works, and the V route drawn by a gold dot as you scroll |
 | Contact | A project form that opens the visitor's email app with everything filled in |
 
 ## Look
@@ -33,7 +39,7 @@
 
 ## Built with
 
-React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui and Radix, React Router, Lucide and Simple Icons.
+React 19, TypeScript, Vite, Tailwind CSS 4, shadcn/ui and Radix, React Router, three.js (Pricing coins only), Lucide and Simple Icons.
 
 ## Run it locally
 
