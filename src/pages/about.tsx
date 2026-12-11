@@ -1,4 +1,4 @@
-import { ProcessRoute } from "@/components/site/blocks"
+import { RouteScroll } from "@/components/site/route-scroll"
 import { GlowCard } from "@/components/ui/spotlight-card"
 import { CloseBand, PageHero, Section, SectionHead } from "@/components/site/parts"
 import BrandSlider from "@/components/ui/hero-01-utils/brand-slider"
@@ -29,10 +29,10 @@ export default function About() {
           ))}
         </div>
       </Section>
-      <Section className="border-y border-ink/[0.09] bg-linen">
-        <SectionHead title="Why the logo is a route." text="Every project starts somewhere, does the work in the middle and lands as something finished. The mark draws exactly that path." />
-        <ProcessRoute />
-      </Section>
+      <RouteScroll
+        title="Why the logo is a route."
+        text="Every project starts somewhere, does the work in the middle and lands as something finished. The mark draws exactly that path."
+      />
       <BrandSlider brandList={brandList} title="The tools we design and build with" />
       <CloseBand />
     </>

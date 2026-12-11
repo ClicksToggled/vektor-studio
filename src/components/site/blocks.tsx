@@ -3,13 +3,11 @@ import { Link } from "react-router-dom"
 import { ArrowRight, ArrowUpRight, Bot, LayoutTemplate, MousePointerClick, RefreshCw, ShieldCheck, ShoppingBag } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
-import { VektorMark } from "@/components/brand/logo"
 import { BrowserFrame, type Concept } from "@/components/site/concepts"
 import { process, services } from "@/lib/site"
 import { cn } from "@/lib/utils"
 import { Wrap } from "@/components/site/parts"
 import { CardDeal, type DealCard } from "@/components/ui/card-deal"
-import { GlowCard } from "@/components/ui/spotlight-card"
 
 export const serviceIcons: Record<string, LucideIcon> = {
   "new-website": LayoutTemplate,
@@ -102,46 +100,6 @@ export function ServiceDeal() {
   )
 }
 
-/** The logo is the process: start, the work, the result. A dot walks the route. */
-export function ProcessRoute() {
-  return (
-    <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-      <div className="bg-ink-panel relative grid aspect-square place-items-center overflow-hidden rounded-[32px] border border-ink/[0.09]">
-        <VektorMark animate className="w-[58%] text-ivory" title="The Vektor route: start, the work, the result" />
-      </div>
-      <ol className="space-y-3">
-        {process.map((p, i) => (
-          <GlowCard as="li" key={p.step} className="grid grid-cols-[56px_1fr] gap-5 rounded-3xl border border-ink/[0.09] bg-card p-6 md:p-7">
-            <span className="grid size-14 place-items-center rounded-2xl bg-ink/[0.04]">
-              <svg viewBox="0 0 56 56" className="size-9" aria-hidden>
-                {i === 0 && <circle cx="28" cy="28" r="16" fill="none" stroke="#1a1712" strokeWidth="9" />}
-                {i === 1 && <circle cx="28" cy="28" r="22" fill="#6e675b" />}
-                {i === 2 && (
-                  <>
-                    <circle cx="28" cy="28" r="22" fill="#1a1712" />
-                    <defs>
-                      <linearGradient id={`route-gold-${i}`} x1="0" x2="1">
-                        <stop offset="0" stopColor="#f3c463" />
-                        <stop offset=".5" stopColor="#f8a823" />
-                        <stop offset="1" stopColor="#fde0a4" />
-                      </linearGradient>
-                    </defs>
-                    <circle cx="28" cy="28" r="8" fill={`url(#route-gold-${i})`} />
-                  </>
-                )}
-              </svg>
-            </span>
-            <div>
-              <p className="text-sm font-bold text-umber">{p.step}</p>
-              <h3 className="mt-1 text-2xl font-extrabold text-ink">{p.title}</h3>
-              <p className="mt-2 text-[15px] font-medium leading-relaxed text-umber">{p.text}</p>
-            </div>
-          </GlowCard>
-        ))}
-      </ol>
-    </div>
-  )
-}
 
 export function ConceptCard({ c, className, size = "md" }: { c: Concept; className?: string; size?: "md" | "lg" }) {
   return (
