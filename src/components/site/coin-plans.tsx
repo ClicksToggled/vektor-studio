@@ -1,9 +1,9 @@
-import { lazy, Suspense, useEffect, useState } from "react"
+import { lazy, Suspense, useEffect, useRef, useState } from "react"
 
 import { PlanCard } from "@/components/site/parts"
 import { plans } from "@/lib/site"
 
-// The 3D coins load only on the Pricing page, so other pages stay light.
+// The 3D coins load only when the cards are about to scroll into view, so pages open light.
 const CoinStage = lazy(() => import("@/components/ui/coin-plan-picker").then((m) => ({ default: m.CoinStage })))
 const metalsFor = () => import("@/components/ui/coin-plan-picker").then((m) => m.VEKTOR_METALS)
 
@@ -15,13 +15,23 @@ const finishFor: Record<string, Finish> = { launch: "champagne", business: "gold
 export function CoinPlanCards() {
   const [spins, setSpins] = useState(() => plans.map(() => 0))
   const [metals, setMetals] = useState<Awaited<ReturnType<typeof metalsFor>> | null>(null)
+  const grid = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    metalsFor().then(setMetals)
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        io.disconnect()
+        metalsFor().then(setMetals)
+      },
+      { rootMargin: "800px 0px" },
+    )
+    io.observe(grid.current!)
+    return () => io.disconnect()
   }, [])
   const spin = (i: number) => setSpins((s) => s.map((v, j) => (j === i ? v + 1 : v)))
 
   return (
-    <div className="grid gap-x-3 gap-y-20 pt-16 lg:grid-cols-3">
+    <div ref={grid} className="grid gap-x-3 gap-y-20 pt-16 lg:grid-cols-3">
       {plans.map((p, i) => (
         <div key={p.id} onMouseEnter={() => spin(i)} onFocusCapture={() => spin(i)} className="relative">
           <div className="absolute -top-16 left-1/2 z-10 size-36 -translate-x-1/2">

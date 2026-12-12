@@ -1,9 +1,9 @@
 import { brandList, HeroBlock } from "@/components/ui/hero-01"
 import BrandSlider from "@/components/ui/hero-01-utils/brand-slider"
 import { ProcessChapters, ServiceDeal } from "@/components/site/blocks"
-import { CloseBand, Faq, PlanCard, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
+import { CoinPlanCards } from "@/components/site/coin-plans"
+import { CloseBand, Faq, Section, SectionHead, SecondaryCta } from "@/components/site/parts"
 import { TaglineReveal } from "@/components/site/tagline-reveal"
-import { plans } from "@/lib/site"
 
 export default function Home() {
   return (
@@ -24,11 +24,7 @@ export default function Home() {
 
       <Section>
         <SectionHead title="Fixed prices, no surprises." text="Pick the plan that fits. You get an exact quote after the first call, before anything is paid." action={<SecondaryCta to="/pricing">Compare plans</SecondaryCta>} />
-        <div className="grid gap-3 lg:grid-cols-3">
-          {plans.map((p) => (
-            <PlanCard key={p.id} plan={p} />
-          ))}
-        </div>
+        <CoinPlanCards />
       </Section>
 
       <Section className="border-y border-ink/[0.09] bg-linen">
