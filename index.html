@@ -20,13 +20,14 @@
     <meta name="twitter:card" content="summary_large_image" />
     <!--
       Opening reveal. It lives here, not in React, so it paints before the app has loaded.
-      Plays once per visit, never with reduced motion or without JavaScript. Add ?intro to the address to replay it.
+      Plays on every page load, never with reduced motion or without JavaScript. A refresh also returns to the home page.
     -->
     <script>
       (function () {
-        var replay = /[?&]intro\b/.test(location.search), seen = false
-        try { seen = sessionStorage.getItem("vektor-intro"); sessionStorage.setItem("vektor-intro", "1") } catch (e) {}
-        if ((replay || !seen) && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro", "intro-on")
+        var nav = performance.getEntriesByType("navigation")[0]
+        // Runs before the app starts, so the router simply opens on the home page.
+        if (nav && nav.type === "reload") try { history.replaceState(null, "", "%BASE_URL%") } catch (e) {}
+        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("intro", "intro-on")
       })()
     </script>
     <style>
@@ -82,9 +83,10 @@
         if (!root.classList.contains("intro")) return intro.remove()
         var sheet = document.getElementById("intro-sheet"), mark = document.getElementById("intro-mark")
         var start = performance.now(), risen = false, hurry = false, fonts = false, left = false
-        var skips = ["pointerdown", "keydown", "wheel", "touchmove"]
-        var skip = function () { hurry = true }
-        skips.forEach(function (n) { addEventListener(n, skip, { passive: true }) })
+        // A click, or one of these keys, moves it along. Other keys and scrolling do not: a held Ctrl+R or leftover scroll would cut it short.
+        var skips = ["pointerdown", "keydown"], keys = ["Escape", "Enter", " ", "Tab"]
+        var skip = function (e) { if (e.type === "pointerdown" || (!e.repeat && keys.indexOf(e.key) > -1)) hurry = true }
+        skips.forEach(function (n) { addEventListener(n, skip) })
         sheet.addEventListener("animationend", function () { risen = true })
         document.fonts.ready.then(function () { fonts = true })
 
